@@ -6,71 +6,79 @@
     <title>Self Introduction</title>
     <link rel="icon" type="image/x-icon" href="/favicon.jpg">
     <link rel="stylesheet" href="style.css">
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
     <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
     <div class="container">
-        <h1>Self Introduction</h1>
-        
+        <h2>Self Introduction</h2>
         <form id="identityForm">
-            <div class="form-group">
+            
+            <div class="input-group">
                 <label for="fullName">Nama Lengkap</label>
                 <input type="text" id="fullName" required placeholder="Masukkan nama lengkap">
             </div>
 
-            <div class="form-group">
+            <div class="input-group">
                 <label for="email">Email</label>
-                <input type="email" id="email" required placeholder="nama@email.com">
+                <input type="email" id="email" required placeholder="contoh@email.com">
             </div>
 
-            <div class="form-group">
-                <label for="phone">Nomor HP (Wajib Kode Negara, ex: +628...)</label>
-                <input type="text" id="phone" required placeholder="+628xxxxxxxx">
-                <small class="error-msg" id="phoneError">Format salah! Harus diawali kode negara (misal: +62).</small>
+            <div class="input-group">
+                <label for="phone">Nomor HP (Wajib Kode Negara, ex: +62...)</label>
+                <input type="text" id="phone" required placeholder="+628123456789">
+                <small class="error-msg" id="phoneError">Format salah! Harus diawali kode negara (misal: +62)</small>
             </div>
 
-            <div class="form-group">
+            <div class="input-group">
                 <label for="address">Alamat</label>
                 <textarea id="address" rows="3" required placeholder="Masukkan alamat lengkap"></textarea>
             </div>
 
-            <div class="form-group">
-                <label for="birthdate">Tanggal Lahir</label>
-                <input type="date" id="birthdate" required>
-            </div>
+            <div class="input-row">
+                <div class="input-group">
+                    <label for="birthDate">Tanggal Lahir</label>
+                    <input type="date" id="birthDate" required>
+                </div>
 
-            <div class="form-group">
-                <label>Jenis Kelamin</label>
-                <div class="radio-group">
-                    <label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
-                    <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
-                    <label><input type="radio" name="gender" value="Memilih tidak memilih"> Memilih tidak memilih</label>
+                <div class="input-group">
+                    <label>Jenis Kelamin</label>
+                    <div class="radio-group">
+                        <label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
+                        <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+                        <label><input type="radio" name="gender" value="Memilih tidak memilih"> Tidak memilih</label>
+                    </div>
                 </div>
             </div>
 
-            <div class="form-group">
+            <div class="input-group">
                 <label for="message">Pesan</label>
-                <textarea id="message" rows="3" placeholder="Tulis pesan Anda di sini..."></textarea>
+                <textarea id="message" rows="3" placeholder="Tulis pesan Anda..."></textarea>
             </div>
 
-            <div class="form-group captcha-container">
-                <div class="g-recaptcha" data-sitekey="6LeLW_8sAAAAAKk3y5D7j93BfvyViieYtR6NdR1O" data-callback="correctCaptcha"></div>
-            </div>
-
-            <button type="submit" id="submitBtn" disabled>Submit Data</button>
+            <button type="button" id="btnSubmit">Submit Data</button>
         </form>
 
         <div class="watermark">by Daus XD</div>
     </div>
 
-    <div class="popup-overlay" id="popupSuccess">
-        <div class="popup-box">
-            <div class="popup-icon">✔</div>
-            <h2>Berhasil!</h2>
-            <p>Data identitas Anda telah sukses tersimpan ke database.</p>
-            <button onclick="closePopup()">Tutup</button>
+    <div class="overlay" id="confirmOverlay">
+        <div class="popup confirm-popup">
+            <h3>Konfirmasi Kirim</h3>
+            <p>Apakah Anda yakin semua data yang dimasukkan sudah benar?</p>
+            <div class="popup-buttons">
+                <button class="btn-cancel" id="btnCancel">Batal</button>
+                <button class="btn-confirm" id="btnConfirmSend">Ya, Kirim</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="overlay" id="successOverlay">
+        <div class="popup success-popup">
+            <div class="success-icon">✓</div>
+            <h3>Berhasil!</h3>
+            <p>Data identitas Anda telah sukses tersimpan.</p>
+            <button class="btn-close" id="btnCloseSuccess">Selesai</button>
         </div>
     </div>
 
