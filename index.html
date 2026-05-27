@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Self Introduction</title>
+    <link rel="icon" type="image/png" href="/favicon.jpg">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+    <div class="container">
+        <h2>Self Introduction</h2>
+        <form id="identityForm">
+            
+            <div class="input-group">
+                <label>Nama Lengkap</label>
+                <input type="text" id="fullName" required placeholder="Masukkan nama lengkap...">
+            </div>
+
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" id="email" required placeholder="contoh@email.com">
+            </div>
+
+            <div class="input-group">
+                <label>Nomor HP (Wajib Kode Negara, ex: +62...)</label>
+                <input type="text" id="phone" required placeholder="+628123456789">
+                <small class="error-msg" id="phoneError">Format salah! Harus diawali kode negara (misal: +62)</small>
+            </div>
+
+            <div class="input-group">
+                <label>Alamat</label>
+                <textarea id="address" rows="3" required placeholder="Alamat lengkap..."></textarea>
+            </div>
+
+            <div class="input-group">
+                <label>Tanggal Lahir</label>
+                <input type="date" id="birthDate" required>
+            </div>
+
+            <div class="input-group">
+                <label>Jenis Kelamin</label>
+                <select id="gender" required>
+                    <option value="" disabled selected>Pilih jenis kelamin</option>
+                    <option value="Laki-laki">Laki-laki</option>
+                    <option value="Perempuan">Perempuan</option>
+                    <option value="Memilih tidak memilih">Memilih tidak memilih</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Pesan</label>
+                <textarea id="message" rows="3" placeholder="Tulis pesan Anda di sini..."></textarea>
+            </div>
+
+            <div class="captcha-container">
+                <div class="captcha-box">
+                    <span id="captchaCode">XXXX</span>
+                    <button type="button" id="refreshCaptcha">🔄</button>
+                </div>
+                <input type="text" id="captchaInput" placeholder="Masukkan kode di atas" required>
+            </div>
+
+            <button type="submit" id="submitBtn" disabled>Submit Data</button>
+        </form>
+
+        <div class="watermark">by Daus XD</div>
+    </div>
+
+    <div class="popup-overlay" id="successPopup">
+        <div class="popup-box">
+            <div class="popup-icon">✔</div>
+            <h3>Berhasil!</h3>
+            <p>Data identitas Anda telah sukses tersimpan ke Supabase.</p>
+            <button id="closePopupBtn">Tutup</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

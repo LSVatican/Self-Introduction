@@ -1,0 +1,219 @@
+:root {
+    --bg-color: #0b0c10;
+    --card-bg: #1f2833;
+    --text-color: #c5a1ff;
+    --glow-color: #00f2fe;
+    --stroke-color: #4f46e5;
+    --btn-disabled: #4a4a4a;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+}
+
+.container {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    border: 2px solid var(--stroke-color);
+    box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+    position: relative;
+}
+
+h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #fff;
+    text-shadow: 0 0 8px var(--glow-color);
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+}
+
+.input-group {
+    margin-bottom: 18px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    color: #d1d5db;
+}
+
+.input-group input, 
+.input-group textarea, 
+.input-group select {
+    width: 100%;
+    padding: 12px;
+    background: #111827;
+    border: 1px solid #374151;
+    border-radius: 8px;
+    color: #fff;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.input-group input:focus, 
+.input-group textarea:focus, 
+.input-group select:focus {
+    border-color: var(--glow-color);
+    box-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+}
+
+.error-msg {
+    color: #ef4444;
+    font-size: 0.8rem;
+    display: none;
+    margin-top: 4px;
+}
+
+/* Captcha Styling */
+.captcha-container {
+    background: #111827;
+    padding: 12px;
+    border-radius: 8px;
+    border: 1px dashed var(--stroke-color);
+    margin-bottom: 20px;
+}
+
+.captcha-box {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 10px;
+}
+
+#captchaCode {
+    font-weight: bold;
+    font-size: 1.3rem;
+    letter-spacing: 5px;
+    background: linear-gradient(45deg, #ff007f, #00f2fe);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    user-select: none;
+}
+
+#refreshCaptcha {
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1.1rem;
+}
+
+#captchaInput {
+    width: 100%;
+    padding: 10px;
+    background: #1f2833;
+    border: 1px solid #374151;
+    border-radius: 6px;
+    color: #fff;
+    text-align: center;
+}
+
+/* Button Submit */
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: bold;
+    color: #fff;
+    cursor: pointer;
+    background: linear-gradient(90deg, #4f46e5, #06b6d4);
+    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
+    transition: all 0.3s ease;
+}
+
+button[type="submit"]:disabled {
+    background: var(--btn-disabled);
+    box-shadow: none;
+    cursor: not-allowed;
+    opacity: 0.6;
+}
+
+/* Watermark */
+.watermark {
+    text-align: center;
+    font-size: 0.75rem;
+    color: rgba(255, 255, 255, 0.3);
+    margin-top: 20px;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+/* Custom Pop-up */
+.popup-overlay {
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.8);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+    z-index: 999;
+}
+
+.popup-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.popup-box {
+    background: var(--card-bg);
+    padding: 30px;
+    border-radius: 12px;
+    text-align: center;
+    max-width: 350px;
+    border: 2px solid var(--glow-color);
+    box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
+    transform: scale(0.8);
+    transition: transform 0.3s ease;
+}
+
+.popup-overlay.active .popup-box {
+    transform: scale(1);
+}
+
+.popup-icon {
+    font-size: 3rem;
+    color: #10b981;
+    margin-bottom: 15px;
+}
+
+.popup-box h3 {
+    margin-bottom: 10px;
+}
+
+.popup-box p {
+    font-size: 0.9rem;
+    color: #9ca3af;
+    margin-bottom: 20px;
+}
+
+.popup-box button {
+    padding: 8px 25px;
+    background: var(--glow-color);
+    border: none;
+    border-radius: 6px;
+    color: #000;
+    font-weight: bold;
+    cursor: pointer;
+}
