@@ -1,4 +1,5 @@
-// Konfigurasi Supabase (Ganti dengan kredensial projek milikmu)
+// Konfigurasi Supabase
+// Ganti dengan kredensial proyek Supabase kamu sendiri
 const SUPABASE_URL = "https://ipkeeirmtuhkodvzgmdr.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlwa2VlaXJtdHVoa29kdnpnbWRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4ODE2MDIsImV4cCI6MjA5NTQ1NzYwMn0.IwAuXkzCDwu7c0QItayZs-G8VwbHaWwXTAhd8PSGyKo";
 
@@ -7,92 +8,73 @@ const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 const form = document.getElementById('identityForm');
 const submitBtn = document.getElementById('submitBtn');
 const phoneInput = document.getElementById('phone');
-const phoneError = document.getElementById('phoneError');
-const popupOverlay = document.getElementById('popupOverlay');
+const successPopup = document.getElementById('successPopup');
 
-let isCaptchaVerified = false;
-
-// Callback fungsi saat reCAPTCHA sukses diisi
-window.correctCaptcha = function(response) {
-    if(response.length !== 0) {
-        isCaptchaVerified = true;
-        validateForm();
-    }
-};
-
-// Validasi Format Nomor HP menggunakan Regex (Wajib kode negara di depan, misal +62)
-function validatePhone(phone) {
-    const phoneRegex = /^\+([1-9]{1,4})[0-9]{6,14}$/;
-    return phoneRegex.test(phone);
+// Fungsi pemicu saat Google reCAPTCHA sukses diisi
+function verifyCaptcha() {
+    submitBtn.disabled = false; // Menyalakan tombol submit
 }
 
-// Pantau input HP untuk validasi realtime
-phoneInput.addEventListener('input', () => {
-    if (validatePhone(phoneInput.value)) {
-        phoneError.style.display = 'none';
-    } else {
-        phoneError.style.display = 'block';
-    }
-    validateForm();
-});
-
-// Cek kecocokan semua form sebelum mengaktifkan tombol submit
-function validateForm() {
-    const isPhoneValid = validatePhone(phoneInput.value);
-    if (form.checkValidity() && isCaptchaVerified && isPhoneValid) {
-        submitBtn.removeAttribute('disabled');
-    } else {
-        submitBtn.setAttribute('disabled', 'true');
-    }
+// Fungsi jika reCAPTCHA kedaluwarsa
+function expiredCaptcha() {
+    submitBtn.disabled = true; // Mematikan kembali tombol submit
 }
 
-// Event saat Formulir di-Submit
+// Penanganan pengiriman data formulir
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
 
-    // Mengambil data formulir
+    // 1. Validasi Kode Negara Nomor HP (Regex memastikan diawali '+' diikuti kode negara & angka)
+    const phoneRegex = /^\+[1-9]\d{1,14}$/;
+    if (!phoneRegex.test(phoneInput.value.trim())) {
+        alert("Nomor HP tidak valid! Harus diawali dengan kode negara (contoh: +6281xxx)");
+        return;
+    }
+
+    // 2. Ambil data dari elemen form
     const fullName = document.getElementById('fullName').value;
     const email = document.getElementById('email').value;
     const phone = phoneInput.value;
     const address = document.getElementById('address').value;
-    const birthdate = document.getElementById('birthdate').value;
+    const birthDate = document.getElementById('birthDate').value;
     const gender = document.querySelector('input[name="gender"]:checked').value;
     const message = document.getElementById('message').value;
 
     submitBtn.innerText = "Mengirim...";
-    submitBtn.setAttribute('disabled', 'true');
+    submitBtn.disabled = true;
 
-    // Kirim data ke Table Supabase bernama "self_introductions"
-    const { data, error } = await supabase
-        .from('self_introductions')
-        .insert([
-            { 
-                full_name: fullName, 
-                email: email, 
-                phone: phone, 
-                address: address, 
-                birthdate: birthdate, 
-                gender: gender, 
-                message: message 
-            }
-        ]);
+    try {
+        // 3. Masukkan data ke tabel Supabase bernama 'self_introduction'
+        const { data, error } = await supabase
+            .from('self_introduction')
+            .insert([
+                { 
+                    full_name: fullName, 
+                    email: email, 
+                    phone: phone, 
+                    address: address, 
+                    birth_date: birthDate, 
+                    gender: gender, 
+                    message: message 
+                }
+            ]);
 
-    if (error) {
-        alert("Gagal menyimpan data: " + error.message);
-        submitBtn.innerText = "Submit Data";
-        submitBtn.removeAttribute('disabled');
-    } else {
-        // Tampilkan custom pop up sukses
-        popupOverlay.classList.add('active');
+        if (error) throw error;
+
+        // Munculkan custom pop up sukses jika berhasil
+        successPopup.classList.add('active');
         form.reset();
-        grecaptcha.reset();
-        isCaptchaVerified = false;
-        submitBtn.innerText = "Submit Data";
-        submitBtn.setAttribute('disabled', 'true');
+        grecaptcha.reset(); // Reset widget reCAPTCHA
+
+    } catch (error) {
+        console.error("Error saving data:", error.message);
+        alert("Gagal menyimpan data: " + error.message);
+    } finally {
+        submitBtn.innerHTML = '<i class="fa-solid fa-paper-plane"></i> Kirim Data';
     }
 });
 
-// Fungsi Tutup Pop Up
-window.closePopup = function() {
-    popupOverlay.classList.remove('active');
+// Fungsi menutup kustom pop up
+function closePopup() {
+    successPopup.classList.remove('active');
 }
