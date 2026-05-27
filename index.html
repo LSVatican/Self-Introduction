@@ -5,87 +5,72 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Self Introduction</title>
     <link rel="icon" type="image/x-icon" href="/favicon.jpg">
-    
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-    
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
-    
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-    
     <link rel="stylesheet" href="style.css">
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 </head>
 <body>
 
     <div class="container">
-        <h2>Self Introduction</h2>
-        <p class="subtitle">Silakan isi formulir identitas Anda dengan lengkap.</p>
+        <h1>Self Introduction</h1>
         
         <form id="identityForm">
-            <div class="input-group">
-                <label for="fullName"><i class="fa-solid fa-user"></i> Nama Lengkap</label>
-                <input type="text" id="fullName" placeholder="Masukkan nama lengkap" required>
+            <div class="form-group">
+                <label for="fullName">Nama Lengkap</label>
+                <input type="text" id="fullName" required placeholder="Masukkan nama lengkap">
             </div>
 
-            <div class="input-group">
-                <label for="email"><i class="fa-solid fa-envelope"></i> Email</label>
-                <input type="email" id="email" placeholder="contoh@email.com" required>
+            <div class="form-group">
+                <label for="email">Email</label>
+                <input type="email" id="email" required placeholder="nama@email.com">
             </div>
 
-            <div class="input-group">
-                <label for="phone"><i class="fa-solid fa-phone"></i> Nomor HP (Wajib Kode Negara)</label>
-                <input type="text" id="phone" placeholder="+628123456789" required>
-                <small>Format harus diawali kode negara (contoh: +62, +1, +60)</small>
+            <div class="form-group">
+                <label for="phone">Nomor HP (Wajib Kode Negara, ex: +628...)</label>
+                <input type="text" id="phone" required placeholder="+628xxxxxxxx">
+                <small class="error-msg" id="phoneError">Format salah! Harus diawali kode negara (misal: +62).</small>
             </div>
 
-            <div class="input-group">
-                <label for="address"><i class="fa-solid fa-location-dot"></i> Alamat</label>
-                <textarea id="address" rows="3" placeholder="Alamat lengkap rumah Anda" required></textarea>
+            <div class="form-group">
+                <label for="address">Alamat</label>
+                <textarea id="address" rows="3" required placeholder="Masukkan alamat lengkap"></textarea>
             </div>
 
-            <div class="input-group">
-                <label for="birthDate"><i class="fa-solid fa-calendar-days"></i> Tanggal Lahir</label>
-                <input type="date" id="birthDate" required>
+            <div class="form-group">
+                <label for="birthdate">Tanggal Lahir</label>
+                <input type="date" id="birthdate" required>
             </div>
 
-            <div class="input-group">
-                <label><i class="fa-solid fa-venus-mars"></i> Jenis Kelamin</label>
-                <div class="gender-options">
-                    <label class="radio-label">
-                        <input type="radio" name="gender" value="Laki-laki" required> Laki-laki
-                    </label>
-                    <label class="radio-label">
-                        <input type="radio" name="gender" value="Perempuan"> Perempuan
-                    </label>
-                    <label class="radio-label">
-                        <input type="radio" name="gender" value="Memilih tidak memilih"> Memilih tidak memilih
-                    </label>
+            <div class="form-group">
+                <label>Jenis Kelamin</label>
+                <div class="radio-group">
+                    <label><input type="radio" name="gender" value="Laki-laki" required> Laki-laki</label>
+                    <label><input type="radio" name="gender" value="Perempuan"> Perempuan</label>
+                    <label><input type="radio" name="gender" value="Memilih tidak memilih"> Memilih tidak memilih</label>
                 </div>
             </div>
 
-            <div class="input-group">
-                <label for="message"><i class="fa-solid fa-comment-dots"></i> Pesan</label>
-                <textarea id="message" rows="3" placeholder="Tulis pesan atau deskripsi singkat diri Anda" required></textarea>
+            <div class="form-group">
+                <label for="message">Pesan</label>
+                <textarea id="message" rows="3" placeholder="Tulis pesan Anda di sini..."></textarea>
             </div>
 
-            <div class="captcha-container">
-                <div class="g-recaptcha" data-sitekey="6LeLW_8sAAAAAKk3y5D7j93BfvyViieYtR6NdR1O" data-callback="verifyCaptcha" data-expired-callback="expiredCaptcha"></div>
+            <div class="form-group captcha-container">
+                <div class="g-recaptcha" data-sitekey="6LeLW_8sAAAAAKk3y5D7j93BfvyViieYtR6NdR1O" data-callback="correctCaptcha"></div>
             </div>
 
-            <button type="submit" id="submitBtn" disabled><i class="fa-solid fa-paper-plane"></i> Kirim Data</button>
+            <button type="submit" id="submitBtn" disabled>Submit Data</button>
         </form>
 
         <div class="watermark">by Daus XD</div>
     </div>
 
-    <div class="popup-overlay" id="successPopup">
+    <div class="popup-overlay" id="popupSuccess">
         <div class="popup-box">
-            <div class="popup-icon">
-                <i class="fa-solid fa-circle-check"></i>
-            </div>
-            <h3>Berhasil Disimpan!</h3>
-            <p>Data identitas Anda telah sukses terkirim ke database Supabase.</p>
-            <button onclick="closePopup()">Oke, Mantap</button>
+            <div class="popup-icon">✔</div>
+            <h2>Berhasil!</h2>
+            <p>Data identitas Anda telah sukses tersimpan ke database.</p>
+            <button onclick="closePopup()">Tutup</button>
         </div>
     </div>
 

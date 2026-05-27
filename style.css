@@ -2,12 +2,12 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    font-family: 'Poppins', sans-serif;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 body {
     background: #0f0c1b;
-    color: #ffffff;
+    color: #fff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -16,91 +16,71 @@ body {
 }
 
 .container {
-    background: #1a1625;
+    background: rgba(20, 15, 35, 0.85);
     width: 100%;
     max-width: 550px;
     padding: 30px;
     border-radius: 16px;
-    box-shadow: 0 0 20px rgba(124, 58, 237, 0.15);
-    border: 1px solid rgba(124, 58, 237, 0.3);
+    border: 2px solid #ff007f;
+    box-shadow: 0 0 20px rgba(255, 0, 127, 0.3), inset 0 0 10px rgba(255, 0, 127, 0.2);
     position: relative;
 }
 
-h2 {
+h1 {
     text-align: center;
-    color: #a78bfa;
-    font-size: 24px;
-    margin-bottom: 5px;
-    font-weight: 600;
-}
-
-.subtitle {
-    text-align: center;
-    font-size: 13px;
-    color: #9ca3af;
     margin-bottom: 25px;
+    font-size: 2rem;
+    color: #ff007f;
+    text-shadow: 0 0 10px rgba(255, 0, 127, 0.6);
 }
 
-.input-group {
+.form-group {
     margin-bottom: 18px;
 }
 
-.input-group label {
+label {
     display: block;
-    font-size: 14px;
-    color: #c084fc;
     margin-bottom: 8px;
+    font-size: 0.9rem;
+    color: #00f0ff;
+    text-shadow: 0 0 5px rgba(0, 240, 255, 0.4);
 }
 
-.input-group label i {
-    margin-right: 5px;
-}
-
-.input-group input[type="text"],
-.input-group input[type="email"],
-.input-group input[type="date"],
-.input-group textarea {
+input[type="text"],
+input[type="email"],
+input[type="date"],
+textarea {
     width: 100%;
-    padding: 12px 15px;
-    background: #241e35;
-    border: 1px solid #4c1d95;
+    padding: 12px;
+    background: #1a1528;
+    border: 1px solid #3d2f5c;
     border-radius: 8px;
     color: #fff;
-    font-size: 14px;
+    outline: none;
     transition: all 0.3s ease;
 }
 
-.input-group input:focus,
-.input-group textarea:focus {
-    outline: none;
-    border-color: #a78bfa;
-    box-shadow: 0 0 8px rgba(167, 139, 250, 0.5);
+input:focus, textarea:focus {
+    border-color: #00f0ff;
+    box-shadow: 0 0 10px rgba(0, 240, 255, 0.5);
 }
 
-.input-group small {
-    display: block;
-    color: #9ca3af;
-    font-size: 11px;
-    margin-top: 4px;
-}
-
-.gender-options {
+.radio-group {
     display: flex;
-    flex-wrap: wrap;
-    gap: 15px;
-    background: #241e35;
+    flex-direction: column;
+    gap: 8px;
+    background: #1a1528;
     padding: 12px;
     border-radius: 8px;
-    border: 1px solid #4c1d95;
+    border: 1px solid #3d2f5c;
 }
 
-.radio-label {
-    font-size: 13px;
+.radio-group label {
+    color: #fff;
     cursor: pointer;
-    color: #e5e7eb;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 8px;
 }
 
 .captcha-container {
@@ -112,105 +92,114 @@ h2 {
 button[type="submit"] {
     width: 100%;
     padding: 14px;
-    background: linear-gradient(135deg, #7c3aed, #c084fc);
+    background: linear-gradient(45deg, #ff007f, #7928ca);
     border: none;
     border-radius: 8px;
     color: white;
-    font-size: 16px;
-    font-weight: 600;
+    font-size: 1rem;
+    font-weight: bold;
     cursor: pointer;
+    box-shadow: 0 0 15px rgba(255, 0, 127, 0.4);
     transition: all 0.3s ease;
+    opacity: 0.5;
+    pointer-events: none; /* Mati sebelum captcha diisi */
 }
 
-button[type="submit"]:hover:not(:disabled) {
+button[type="submit"].active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+button[type="submit"].active:hover {
+    box-shadow: 0 0 25px rgba(255, 0, 127, 0.8);
     transform: translateY(-2px);
-    box-shadow: 0 5px 15px rgba(124, 58, 237, 0.4);
 }
 
-button[type="submit"]:disabled {
-    background: #4b5563;
-    color: #9ca3af;
-    cursor: not-allowed;
-    transform: none;
-    box-shadow: none;
+.error-msg {
+    color: #ff3838;
+    font-size: 0.8rem;
+    display: none;
+    margin-top: 5px;
 }
 
 .watermark {
     text-align: center;
     margin-top: 25px;
-    font-size: 12px;
-    color: rgba(255, 255, 255, 0.2);
+    font-size: 0.8rem;
+    color: rgba(255, 255, 255, 0.3);
     letter-spacing: 2px;
-    font-weight: 300;
 }
 
-/* Kustom Pop-Up CSS */
+/* Kustom Pop-Up */
 .popup-overlay {
     position: fixed;
     top: 0;
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.75);
+    background: rgba(0, 0, 0, 0.8);
     backdrop-filter: blur(5px);
     display: flex;
     justify-content: center;
     align-items: center;
-    visibility: hidden;
     opacity: 0;
+    pointer-events: none;
     transition: all 0.3s ease;
-    z-index: 999;
+    z-index: 9999;
 }
 
-.popup-overlay.active {
-    visibility: visible;
+.popup-overlay.show {
     opacity: 1;
+    pointer-events: auto;
 }
 
 .popup-box {
-    background: #1a1625;
-    border: 2px solid #22c55e;
+    background: #140f23;
     padding: 30px;
     border-radius: 16px;
+    border: 2px solid #00f0ff;
     text-align: center;
     max-width: 400px;
     width: 90%;
-    transform: scale(0.8);
+    box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+    transform: scale(0.7);
     transition: all 0.3s ease;
 }
 
-.popup-overlay.active .popup-box {
+.popup-overlay.show .popup-box {
     transform: scale(1);
 }
 
 .popup-icon {
-    font-size: 50px;
-    color: #22c55e;
+    font-size: 3rem;
+    color: #00f0ff;
     margin-bottom: 15px;
+    animation: pulse 1.5s infinite;
 }
 
-.popup-box h3 {
+.popup-box h2 {
     color: #fff;
     margin-bottom: 10px;
 }
 
 .popup-box p {
-    color: #9ca3af;
-    font-size: 14px;
+    color: #aaa;
     margin-bottom: 20px;
+    font-size: 0.95rem;
 }
 
 .popup-box button {
-    background: #22c55e;
-    color: white;
+    background: #00f0ff;
+    color: #000;
     border: none;
     padding: 10px 25px;
     border-radius: 6px;
-    font-weight: 600;
+    font-weight: bold;
     cursor: pointer;
-    transition: background 0.2s;
 }
 
-.popup-box button:hover {
-    background: #16a34a;
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); text-shadow: 0 0 15px #00f0ff; }
+    100% { transform: scale(1); }
 }
