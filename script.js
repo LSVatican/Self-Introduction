@@ -1,106 +1,98 @@
-// Konfigurasi Supabase
-const SUPABASE_URL = "https://ipkeeirmtuhkodvzgmdr.supabase.co"; 
+// Konfigurasi Supabase (Ganti dengan kredensial projek milikmu)
+const SUPABASE_URL = "https://ipkeeirmtuhkodvzgmdr.supabase.co";
 const SUPABASE_ANON_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imlwa2VlaXJtdHVoa29kdnpnbWRyIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzk4ODE2MDIsImV4cCI6MjA5NTQ1NzYwMn0.IwAuXkzCDwu7c0QItayZs-G8VwbHaWwXTAhd8PSGyKo";
+
 const supabase = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
-// DOM Elements
 const form = document.getElementById('identityForm');
+const submitBtn = document.getElementById('submitBtn');
 const phoneInput = document.getElementById('phone');
 const phoneError = document.getElementById('phoneError');
-const captchaCode = document.getElementById('captchaCode');
-const captchaInput = document.getElementById('captchaInput');
-const refreshCaptcha = document.getElementById('refreshCaptcha');
-const submitBtn = document.getElementById('submitBtn');
-const successPopup = document.getElementById('successPopup');
-const closePopupBtn = document.getElementById('closePopupBtn');
+const popupOverlay = document.getElementById('popupOverlay');
 
-let generatedCaptcha = "";
+let isCaptchaVerified = false;
 
-// 1. Generate Custom Captcha
-function generateCaptchaFunc() {
-    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789";
-    let result = "";
-    for (let i = 0; i < 5; i++) {
-        result += chars.charAt(Math.floor(Math.random() * chars.length));
+// Callback fungsi saat reCAPTCHA sukses diisi
+window.correctCaptcha = function(response) {
+    if(response.length !== 0) {
+        isCaptchaVerified = true;
+        validateForm();
     }
-    generatedCaptcha = result;
-    captchaCode.innerText = generatedCaptcha;
-    validateForm(); // Cek ulang form setelah captcha berubah
-}
+};
 
-// 2. Validasi Nomor HP (Mesti ada kode negara ex: +62, +1, dll)
+// Validasi Format Nomor HP menggunakan Regex (Wajib kode negara di depan, misal +62)
 function validatePhone(phone) {
-    // Regex mengecek tanda + diikuti kode negara dan nomor (min 7 digit total)
     const phoneRegex = /^\+([1-9]{1,4})[0-9]{6,14}$/;
     return phoneRegex.test(phone);
 }
 
-// 3. Validasi Seluruh Form Real-time untuk Aktivasi Tombol Submit
+// Pantau input HP untuk validasi realtime
+phoneInput.addEventListener('input', () => {
+    if (validatePhone(phoneInput.value)) {
+        phoneError.style.display = 'none';
+    } else {
+        phoneError.style.display = 'block';
+    }
+    validateForm();
+});
+
+// Cek kecocokan semua form sebelum mengaktifkan tombol submit
 function validateForm() {
     const isPhoneValid = validatePhone(phoneInput.value);
-    const isCaptchaValid = captchaInput.value.trim().toUpperCase() === generatedCaptcha;
-    const isFormFilled = form.checkValidity(); // check status required html5
-
-    if (!isPhoneValid && phoneInput.value.length > 0) {
-        phoneError.style.display = "block";
-    } else {
-        phoneError.style.display = "none";
-    }
-
-    // Tombol menyala HANYA JIKA seluruh input valid & captcha sukses dimasukkan
-    if (isPhoneValid && isCaptchaValid && isFormFilled) {
+    if (form.checkValidity() && isCaptchaVerified && isPhoneValid) {
         submitBtn.removeAttribute('disabled');
     } else {
         submitBtn.setAttribute('disabled', 'true');
     }
 }
 
-// Event Listeners untuk Validasi Real-time
-form.addEventListener('input', validateForm);
-captchaInput.addEventListener('input', validateForm);
-refreshCaptcha.addEventListener('click', generateCaptchaFunc);
-
-// 4. Handle Submit Form ke Supabase
+// Event saat Formulir di-Submit
 form.addEventListener('submit', async (e) => {
     e.preventDefault();
+
+    // Mengambil data formulir
+    const fullName = document.getElementById('fullName').value;
+    const email = document.getElementById('email').value;
+    const phone = phoneInput.value;
+    const address = document.getElementById('address').value;
+    const birthdate = document.getElementById('birthdate').value;
+    const gender = document.querySelector('input[name="gender"]:checked').value;
+    const message = document.getElementById('message').value;
 
     submitBtn.innerText = "Mengirim...";
     submitBtn.setAttribute('disabled', 'true');
 
-    const dataInput = {
-        nama_lengkap: document.getElementById('fullName').value,
-        email: document.getElementById('email').value,
-        nomor_hp: phoneInput.value,
-        alamat: document.getElementById('address').value,
-        tanggal_lahir: document.getElementById('birthDate').value,
-        jenis_kelamin: document.getElementById('gender').value,
-        pesan: document.getElementById('message').value
-    };
+    // Kirim data ke Table Supabase bernama "self_introductions"
+    const { data, error } = await supabase
+        .from('self_introductions')
+        .insert([
+            { 
+                full_name: fullName, 
+                email: email, 
+                phone: phone, 
+                address: address, 
+                birthdate: birthdate, 
+                gender: gender, 
+                message: message 
+            }
+        ]);
 
-    try {
-        // Mengirim data ke tabel bernama 'self_introduction'
-        const { error } = await supabase
-            .from('self_introduction')
-            .insert([dataInput]);
-
-        if (error) throw error;
-
-        // Tampilkan Custom Pop-up Berhasil
-        successPopup.classList.add('active');
-        form.reset();
-        generateCaptchaFunc();
-
-    } catch (err) {
-        alert("Gagal menyimpan data: " + err.message);
-    } finally {
+    if (error) {
+        alert("Gagal menyimpan data: " + error.message);
         submitBtn.innerText = "Submit Data";
+        submitBtn.removeAttribute('disabled');
+    } else {
+        // Tampilkan custom pop up sukses
+        popupOverlay.classList.add('active');
+        form.reset();
+        grecaptcha.reset();
+        isCaptchaVerified = false;
+        submitBtn.innerText = "Submit Data";
+        submitBtn.setAttribute('disabled', 'true');
     }
 });
 
-// Tutup Pop-up
-closePopupBtn.addEventListener('click', () => {
-    successPopup.classList.remove('active');
-});
-
-// Jalankan captcha saat pertama kali load
-window.onload = generateCaptchaFunc;
+// Fungsi Tutup Pop Up
+window.closePopup = function() {
+    popupOverlay.classList.remove('active');
+}

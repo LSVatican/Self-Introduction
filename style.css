@@ -1,22 +1,13 @@
-:root {
-    --bg-color: #0b0c10;
-    --card-bg: #1f2833;
-    --text-color: #c5a1ff;
-    --glow-color: #00f2fe;
-    --stroke-color: #4f46e5;
-    --btn-disabled: #4a4a4a;
-}
-
 * {
-    box-sizing: border-box;
     margin: 0;
     padding: 0;
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
 }
 
 body {
-    background-color: var(--bg-color);
-    color: #fff;
+    background: #0f0c1b;
+    color: #ffffff;
     display: flex;
     justify-content: center;
     align-items: center;
@@ -24,24 +15,23 @@ body {
     padding: 20px;
 }
 
-.container {
-    background: var(--card-bg);
-    padding: 30px;
-    border-radius: 16px;
+.form-container {
+    background: #1a1625;
     width: 100%;
     max-width: 500px;
-    border: 2px solid var(--stroke-color);
-    box-shadow: 0 0 15px rgba(79, 70, 229, 0.4);
+    padding: 30px;
+    border-radius: 16px;
+    box-shadow: 0 0 20px rgba(255, 0, 128, 0.2);
+    border: 1px solid rgba(255, 255, 255, 0.1);
     position: relative;
 }
 
 h2 {
     text-align: center;
     margin-bottom: 25px;
-    color: #fff;
-    text-shadow: 0 0 8px var(--glow-color);
-    font-size: 1.8rem;
-    letter-spacing: 1px;
+    color: #ff007f;
+    text-transform: uppercase;
+    letter-spacing: 2px;
 }
 
 .input-group {
@@ -50,124 +40,108 @@ h2 {
 
 .input-group label {
     display: block;
-    margin-bottom: 6px;
-    font-size: 0.9rem;
-    color: #d1d5db;
+    font-size: 14px;
+    margin-bottom: 8px;
+    color: #ccc;
 }
 
-.input-group input, 
-.input-group textarea, 
-.input-group select {
+.input-group input[type="text"],
+.input-group input[type="email"],
+.input-group input[type="date"],
+.input-group textarea {
     width: 100%;
     padding: 12px;
-    background: #111827;
-    border: 1px solid #374151;
+    background: #252131;
+    border: 2px solid #322d42;
     border-radius: 8px;
     color: #fff;
     outline: none;
-    transition: all 0.3s ease;
+    transition: 0.3s;
 }
 
 .input-group input:focus, 
-.input-group textarea:focus, 
-.input-group select:focus {
-    border-color: var(--glow-color);
-    box-shadow: 0 0 8px rgba(0, 242, 254, 0.5);
+.input-group textarea:focus {
+    border-color: #ff007f;
+    box-shadow: 0 0 8px rgba(255, 0, 128, 0.4);
+}
+
+.radio-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    background: #252131;
+    padding: 12px;
+    border-radius: 8px;
+    border: 2px solid #322d42;
+}
+
+.radio-group label {
+    margin: 0;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.captcha-container {
+    display: flex;
+    justify-content: center;
+    margin: 20px 0;
 }
 
 .error-msg {
-    color: #ef4444;
-    font-size: 0.8rem;
+    color: #ff4a4a;
+    font-size: 12px;
     display: none;
-    margin-top: 4px;
+    margin-top: 5px;
 }
 
-/* Captcha Styling */
-.captcha-container {
-    background: #111827;
-    padding: 12px;
-    border-radius: 8px;
-    border: 1px dashed var(--stroke-color);
-    margin-bottom: 20px;
-}
-
-.captcha-box {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-}
-
-#captchaCode {
-    font-weight: bold;
-    font-size: 1.3rem;
-    letter-spacing: 5px;
-    background: linear-gradient(45deg, #ff007f, #00f2fe);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    user-select: none;
-}
-
-#refreshCaptcha {
-    background: none;
-    border: none;
-    cursor: pointer;
-    font-size: 1.1rem;
-}
-
-#captchaInput {
-    width: 100%;
-    padding: 10px;
-    background: #1f2833;
-    border: 1px solid #374151;
-    border-radius: 6px;
-    color: #fff;
-    text-align: center;
-}
-
-/* Button Submit */
 button[type="submit"] {
     width: 100%;
     padding: 14px;
+    background: linear-gradient(45deg, #ff007f, #7f00ff);
     border: none;
     border-radius: 8px;
-    font-size: 1rem;
-    font-weight: bold;
-    color: #fff;
+    color: white;
+    font-weight: 600;
     cursor: pointer;
-    background: linear-gradient(90deg, #4f46e5, #06b6d4);
-    box-shadow: 0 0 10px rgba(6, 182, 212, 0.4);
-    transition: all 0.3s ease;
+    font-size: 16px;
+    transition: 0.3s ease;
+    opacity: 0.5;
 }
 
-button[type="submit"]:disabled {
-    background: var(--btn-disabled);
-    box-shadow: none;
-    cursor: not-allowed;
-    opacity: 0.6;
+button[type="submit"]:not(:disabled) {
+    opacity: 1;
+    box-shadow: 0 4px 15px rgba(255, 0, 128, 0.4);
 }
 
-/* Watermark */
+button[type="submit"]:not(:disabled):hover {
+    transform: translateY(-2px);
+}
+
 .watermark {
     text-align: center;
-    font-size: 0.75rem;
+    font-size: 11px;
     color: rgba(255, 255, 255, 0.3);
-    margin-top: 20px;
-    letter-spacing: 2px;
-    text-transform: uppercase;
+    margin-top: 25px;
+    letter-spacing: 1px;
 }
 
-/* Custom Pop-up */
+/* Custom Pop-up Styles */
 .popup-overlay {
     position: fixed;
-    top: 0; left: 0; width: 100%; height: 100%;
-    background: rgba(0, 0, 0, 0.8);
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
     display: flex;
     justify-content: center;
     align-items: center;
     opacity: 0;
     pointer-events: none;
-    transition: opacity 0.3s ease;
+    transition: 0.3s ease;
     z-index: 999;
 }
 
@@ -177,15 +151,15 @@ button[type="submit"]:disabled {
 }
 
 .popup-box {
-    background: var(--card-bg);
+    background: #1a1625;
     padding: 30px;
     border-radius: 12px;
     text-align: center;
-    max-width: 350px;
-    border: 2px solid var(--glow-color);
-    box-shadow: 0 0 20px rgba(0, 242, 254, 0.6);
-    transform: scale(0.8);
-    transition: transform 0.3s ease;
+    max-width: 400px;
+    width: 90%;
+    border: 2px solid #ff007f;
+    transform: scale(0.7);
+    transition: 0.3s ease;
 }
 
 .popup-overlay.active .popup-box {
@@ -193,27 +167,28 @@ button[type="submit"]:disabled {
 }
 
 .popup-icon {
-    font-size: 3rem;
-    color: #10b981;
+    font-size: 40px;
+    color: #00ff77;
     margin-bottom: 15px;
 }
 
 .popup-box h3 {
     margin-bottom: 10px;
+    font-size: 22px;
 }
 
 .popup-box p {
-    font-size: 0.9rem;
-    color: #9ca3af;
+    color: #aaa;
+    font-size: 14px;
     margin-bottom: 20px;
 }
 
 .popup-box button {
-    padding: 8px 25px;
-    background: var(--glow-color);
+    padding: 10px 25px;
+    background: #ff007f;
     border: none;
-    border-radius: 6px;
-    color: #000;
-    font-weight: bold;
+    color: white;
+    border-radius: 5px;
     cursor: pointer;
+    font-weight: 600;
 }
